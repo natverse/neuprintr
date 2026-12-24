@@ -35,6 +35,14 @@ call for 24 hours.}
 Get summary information about the datasets hosted by the
   neuPrint server in which you are interested
 }
+\details{
+Recent versions of Neo4j, the database behind neuPrint, have dropped
+  the \code{exists(n.property)} syntax. This is translated to the equivalent
+  \code{n.property IS NOT NULL}, which works on all versions, with a warning
+  at most once an hour. The same applies to \code{where:} queries passed to
+  functions such as \code{\link{neuprint_ids}} and
+  \code{\link{neuprint_search}}.
+}
 \seealso{
 \code{\link{neuprint_login}}, \code{\link{neuprint_available}}
 }
