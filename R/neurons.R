@@ -223,7 +223,7 @@ neuprint_read_skeletons <- function(bodyids, dataset=NULL, conn=NULL, heal=TRUE,
   dataset = check_dataset(dataset, conn=conn)
   bodyids=neuprint_ids(bodyids, conn = conn, dataset = dataset)
   if(length(bodyids)>1) {
-    fakenl=structure(bodyids, .Names=bodyids)
+    fakenl=structure(bodyids, names=bodyids)
     nl=nat::nlapply(fakenl, neuprint_read_skeletons, dataset=dataset, conn=conn, heal=heal, heal.threshold=heal.threshold, ...)
     return(nl)
   }
