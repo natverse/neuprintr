@@ -74,9 +74,30 @@ test_that("test searches on non-string fields", {
 })
 
 test_that("test where searches", {
-  expect_is(neuprint_ids("where:exists(n.somaLocation) AND n.post>10000 AND NOT n.cropped"), "character")
+  expect_is(neuprint_ids("where:n.somaLocation IS NOT NULL AND n.post>10000 AND NOT n.cropped"), "character")
 })
 
 test_that("test bad dataset specification ", {
   expect_error(neuprint_search(".*DA2.*", dataset = 'hemibrain1'))
+})
+
+test_that("queries work across neo4j versions", {
+  # the servers behind these datasets run different neo4j releases
+  dsnames=names(neuprint_datasets())
+  for(prefix in c("hemibrain", "manc", "optic-lobe", "male-cns")) {
+    ds=grep(paste0("^", prefix, ":"), dsnames, value = TRUE)
+    if(length(ds)==0) next
+    ds=ds[length(ds)]
+    expect_equal(neuprint_typeof('type', 'neo4j', dataset = ds), 'STRING', info = ds)
+    expect_equal(neuprint_typeof('bodyId', 'neo4j', dataset = ds), 'INTEGER', info = ds)
+    expect_equal(neuprint_typeof('type', 'r', dataset = ds), 'character', info = ds)
+    ids=neuprint_ids("where:n.type IS NOT NULL AND n.somaLocation IS NOT NULL AND n.pre>2000",
+                     dataset = ds)
+    meta=neuprint_get_meta(ids[1], dataset = ds)
+    expect_equal(as.character(meta$bodyid), ids[1], info = ds)
+    expect_true(meta$soma, info = ds)
+    expect_true(meta$bodyid %in%
+                  neuprint_ids(paste0("type:", meta$type), dataset = ds, fixed = TRUE, exact = TRUE),
+                info = ds)
+  }
 })
