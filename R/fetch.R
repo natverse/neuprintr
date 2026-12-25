@@ -140,7 +140,7 @@ neuprint_list2df <- function(x, cols=NULL, return_empty_df=FALSE,
 
   if(!length(x)) {
     return(if(return_empty_df){
-      as.data.frame(structure(replicate(length(cols), logical(0)), .Names=cols), check.names=check.names)
+      as.data.frame(structure(replicate(length(cols), logical(0)), names=cols), check.names=check.names)
     } else NULL)
   }
 

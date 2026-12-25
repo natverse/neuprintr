@@ -59,7 +59,7 @@ test_that("test name searches ", {
   expect_equivalent(neuprint_get_neuron_names(1), NA_character_)
   # duplicates and missing values
   expect_equal(neuprint_get_neuron_names(c(1, iddup)),
-               structure(c(NA_character_, ndup), .Names=c(1,iddup)))
+               structure(c(NA_character_, ndup), names=c(1,iddup)))
 })
 
 test_that("test searches on non-string fields", {

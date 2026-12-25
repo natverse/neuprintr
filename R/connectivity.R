@@ -872,7 +872,7 @@ extract_connectivity_df <- function(rois, json, postFix  = c("pre", "post")){
   }
   rois <- unique(rois) #this takes care if both the input and output ROIs are same..
   roicols <- c(t(outer(rois,postFix, paste, sep=".")))
-  values <- structure(rep(0L, length(roicols)), .Names=roicols)
+  values <- structure(rep(0L, length(roicols)), names=roicols)
   for(roi in rois){
     thisroicols <- paste0(roi,".",postFix)
     if (!is.null(a)){
