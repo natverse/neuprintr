@@ -1,5 +1,10 @@
 # neuprintr (development version)
 
+* Queries now work with recent versions of Neo4j, the database behind neuPrint,
+  which have dropped the `exists(n.property)` syntax. It is also translated in
+  your own Cypher queries, with a warning at most once an hour (#189).
+* The `soma` field that some datasets such as fish2 have is now returned as
+  `nsoma`, so that it does not clash with the existing `soma` column.
 * Body ids are now converted by the nat.utils package. Ids too large for a 64 bit
   integer are an error again with recent versions of bit64, rather than `NA`.
   Numbers that are not whole, and `numeric` ids of exactly 2^53 or 2^53+1, are
