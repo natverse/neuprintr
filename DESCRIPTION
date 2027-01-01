@@ -35,6 +35,7 @@ Imports:
     pbapply,
     drvid,
     nat (>= 1.9.2.9000),
+    nat.utils (>= 0.6.1.9000),
     readobj,
     memoise,
     dplyr,
@@ -49,6 +50,7 @@ Imports:
 Remotes: 
     natverse/drvid,
     natverse/nat,
+    natverse/nat.utils,
     natverse/coconat
 Encoding: UTF-8
 Language: en-GB

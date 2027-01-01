@@ -33,6 +33,13 @@ test_that("id conversion works", {
 
   toobigid="9223372036854775807"
   expect_error(id2bit64(toobigid))
+  # bit64 >= 4.8.0 turns this into NA
+  expect_error(id2bit64("9223372036854775808"), "cope")
+  expect_error(id2bit64(2^53), "character or bit64")
+  expect_error(id2bit64(1.5), "whole number")
+  expect_error(id2bit64(TRUE))
+  expect_silent(expect_equal(id2char("DNp01"), NA_character_))
+  expect_equal(id2char(c(1e5, 3e9)), c("100000", "3000000000"))
   expect_error(id2bit64(-1))
   expect_equal(id2bit64(c(1,NA)), bit64::as.integer64(c("1", NA)))
   expect_equal(id2bit64(c(1, NA, "")), bit64::as.integer64(c("1", NA, NA)))

@@ -31,38 +31,19 @@ id2bit64 <- function(x) {
       stop("If you pass a data.frame, it must contain a `bodyid` column!")
   }
   x=unlist(x, use.names = FALSE)
-  if(is.factor(x)) {
-    x=as.character(x)
-  }
-  if(isTRUE(is.character(x))) {
-    # bit64::as.integer64("") returns 0 so we need to flag these as NA
-    x[nchar(x)==0 | is.na(x)]=NA_character_
-  } else if(bit64::is.integer64(x)) {
-    # do nothing
-  } else if(is.integer(x)){
-    BIGGESTINT=2147483647L
-    if(any(x>BIGGESTINT))
-      stop("Many 64 bit ids cannot be exactly represented as 32 bit ints!\n",
-        "Please use character or bit64!")
-  } else if(is.double(x)) {
-    # biggest int that can be represented as double 2^(mantissa bits + 1)
-    BIGGESTFLOAT=2^53+1
-    if(any(x>BIGGESTFLOAT, na.rm = TRUE))
-      stop("Some 64 bit ids cannot be exactly represented as floating point ",
-           "(double) numbers!\nPlease use character or bit64!")
-  } else if(is.logical(x) && all(is.na(x))){
-    # as a special case let these through because NA, a logical value,
-    # is often used instead of NA_real_, NA_character_ etc
-  } else {
-    stop("Unexpected data type for id. Use character, bit64, or numeric!")
-  }
-  bx <- bit64::as.integer64(x)
+  if(is.factor(x)) x=as.character(x)
+
+  bx <- suppressWarnings(nat.utils::id2int64(x))
+  # text that isn't a number just becomes NA, but we mustn't lose a numeric id
+  isnum <- if(is.character(x)) grepl("^\\s*[+-]?[0-9]+\\s*$", x) else !is.na(x)
+  # this is the largest integer64, which we have never accepted as an id
+  toobig <- bx>=bit64::as.integer64('9223372036854775807')
+  if(any(isnum & (is.na(bx) | toobig)))
+    stop("I can only cope with whole number ids < 9223372036854775807.\n",
+         "Please use character or bit64 for ids >= 2^53 as these cannot be ",
+         "exactly represented as floating point (double) numbers!")
   if(any(bx < 0, na.rm = TRUE))
     stop("Invalid id!")
-  # unfortunately if we pass a number >9223372036854775807 then we will get
-  # 9223372036854775807. So we must reject ids >= than this.
-  if(any(bx>=bit64::as.integer64('9223372036854775807'), na.rm = TRUE))
-    stop('I can only cope with ids < 9223372036854775807')
   bx
 }
 
