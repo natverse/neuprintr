@@ -63,7 +63,7 @@ If neuprint_read_skeletons is used, just a simple skeleton is
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Read skeleton and optional synapse information for neuPrint bodies</h1>
-    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/master/R/neurons.R" class="external-link"><code>R/neurons.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/v1.4.0/R/neurons.R" class="external-link"><code>R/neurons.R</code></a></small>
     <div class="hidden name"><code>neuprint_read_neurons.Rd</code></div>
     </div>
 
@@ -190,8 +190,7 @@ details.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>arguments passed to <code><a href="https://rdrr.io/pkg/nat/man/nlapply.html" class="external-link">nat::nlapply</a></code> and downstream helper
-functions such as <code>neuprint_read_neuron</code>.</p></dd>
+<dd><p>methods passed to <code>neuprint_login</code></p></dd>
 
 </dl></div>
     <div id="value">
@@ -200,7 +199,7 @@ functions such as <code>neuprint_read_neuron</code>.</p></dd>
   <code>nat::<a href="https://rdrr.io/pkg/nat/man/neuron.html" class="external-link">neuron</a></code> objects as used by the <code>nat</code> and
   <code>catmaid</code> packages (when <code>nat=TRUE</code>) <em>or</em>, for each neuron,
   a list of length containing two data frames (<code>swc,connectorts</code>in SWC
-  format.</p>
+  format. /</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
@@ -234,6 +233,7 @@ functions such as <code>neuprint_read_neuron</code>.</p></dd>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">dl1s</span><span class="op">=</span><span class="fu">neuprint_read_skeletons</span><span class="op">(</span><span class="st">'DL1 adPN'</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>NAs introduced by coercion to integer64 range</span>
 <span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in neuprint_ids(bodyids, conn = conn, dataset = dataset):</span> No valid ids provided!</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">dl1s</span>, WithNode<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'dl1s' not found</span>
