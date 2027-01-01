@@ -1,3 +1,10 @@
+# neuprintr (development version)
+
+* Body ids are now converted by the nat.utils package. Ids too large for a 64 bit
+  integer are an error again with recent versions of bit64, rather than `NA`.
+  Numbers that are not whole, and `numeric` ids of exactly 2^53 or 2^53+1, are
+  now an error.
+
 # neuprintr 1.4.0
 
 ## What's Changed
