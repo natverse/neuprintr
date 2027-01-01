@@ -18,7 +18,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">neuprintr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.4.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.4.0.9000</span>
       </span>
     </div>
 
@@ -58,7 +58,7 @@
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Use a cypher to make a custom query to the neuPrint server specifying the information you want to obtain</h1>
-    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/v1.4.0/R/cypher.R" class="external-link"><code>R/cypher.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/master/R/cypher.R" class="external-link"><code>R/cypher.R</code></a></small>
     <div class="hidden name"><code>neuprint_fetch_custom.Rd</code></div>
     </div>
 
@@ -108,6 +108,15 @@ call for 24 hours.</p></dd>
 <dd><p>methods passed to <code>neuprint_login</code></p></dd>
 
 </dl></div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>Recent versions of Neo4j, the database behind neuPrint, have dropped
+  the <code>exists(n.property)</code> syntax. This is translated to the equivalent
+  <code>n.property IS NOT NULL</code>, which works on all versions, with a warning
+  at most once an hour. The same applies to <code>where:</code> queries passed to
+  functions such as <code><a href="neuprint_search.html">neuprint_ids</a></code> and
+  <code><a href="neuprint_search.html">neuprint_search</a></code>.</p>
+    </div>
     <div id="see-also">
     <h2>See also</h2>
     <div class="dont-index"><p><code><a href="neuprint_login.html">neuprint_login</a></code>, <code><a href="neuprint_info.html">neuprint_available</a></code></p></div>

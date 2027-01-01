@@ -18,7 +18,7 @@ For some datasets, somata positions have been mapped to pixels within a soma vol
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">neuprintr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.4.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.4.0.9000</span>
       </span>
     </div>
 
@@ -58,7 +58,7 @@ For some datasets, somata positions have been mapped to pixels within a soma vol
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Assign synapses to a neuronal tree</h1>
-    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/v1.4.0/R/neurons.R" class="external-link"><code>R/neurons.R</code></a>, <a href="https://github.com/natverse/neuprintr/blob/v1.4.0/R/soma.R" class="external-link"><code>R/soma.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/natverse/neuprintr/blob/master/R/neurons.R" class="external-link"><code>R/neurons.R</code></a>, <a href="https://github.com/natverse/neuprintr/blob/master/R/soma.R" class="external-link"><code>R/soma.R</code></a></small>
     <div class="hidden name"><code>neuprint_assign_connectors.Rd</code></div>
     </div>
 
@@ -106,7 +106,8 @@ used. See <code><a href="neuprint_login.html">neuprint_login</a></code> for deta
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>methods passed to <code>neuprint_login</code></p></dd>
+<dd><p>arguments passed to <code><a href="https://rdrr.io/pkg/nat/man/nlapply.html" class="external-link">nat::nlapply</a></code> and downstream helper
+functions such as <code>neuprint_read_neuron</code>.</p></dd>
 
 
 <dt id="arg-all-segments">all_segments<a class="anchor" aria-label="anchor" href="#arg-all-segments"></a></dt>
